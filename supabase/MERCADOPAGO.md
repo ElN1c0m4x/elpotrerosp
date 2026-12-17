@@ -33,7 +33,7 @@ Supabase → proyecto de El Potrero → **Edge Functions** → **Secrets** → *
 ## Paso 3: Avisos de pago (Webhooks)
 
 1. En tu aplicación de Mercado Pago → **Webhooks** → **Configurar notificaciones**.
-2. URL (modo de prueba y producción): `https://yjrppaeoyirdtafilcdw.supabase.co/functions/v1/mp-webhook`
+2. URL (modo de prueba y producción): `https://yurqlxfxewltigddvajz.supabase.co/functions/v1/mp-webhook`
 3. Evento: **Pagos**. Guardá.
 4. Copiá la **clave secreta** que muestra y cargala en Supabase como `MP_WEBHOOK_SECRET` (paso 2).
 
@@ -44,8 +44,8 @@ Supabase → proyecto de El Potrero → **Edge Functions** → **Secrets** → *
 Si algún día cambia el código (`supabase/functions/...`), se vuelven a subir desde el mismo editor de Supabase o con la CLI:
 
 ```
-npx supabase functions deploy mp-crear-pago --no-verify-jwt --project-ref yjrppaeoyirdtafilcdw
-npx supabase functions deploy mp-webhook --no-verify-jwt --project-ref yjrppaeoyirdtafilcdw
+npx supabase functions deploy mp-crear-pago --no-verify-jwt --project-ref yurqlxfxewltigddvajz
+npx supabase functions deploy mp-webhook --no-verify-jwt --project-ref yurqlxfxewltigddvajz
 ```
 
 ## Paso 5: Activarlo
