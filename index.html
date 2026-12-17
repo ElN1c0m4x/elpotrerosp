@@ -12,7 +12,7 @@
 <meta property="og:title" content="El Potrero | Ropa de fútbol y canilleras personalizadas">
 <meta property="og:description" content="Camisetas, botines y canilleras personalizadas. San Martín 680, San Pedro. Envíos a todo el país.">
 <meta property="og:image" content="https://eln1c0m4x.github.io/elpotrerosp/img/DgaGdthkaQm.webp">
-<link rel="preload" as="image" href="img/hero/boca.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/DeetjUdAAe6.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -661,6 +661,13 @@
     .pers{grid-template-columns:repeat(3,1fr)}
     .cracks{grid-template-columns:200px 1fr;padding:22px 28px}
   }
+  /* Carrusel: diapositivas con foto de producto (tarjeta inclinada) */
+  .shirt.foto-card{aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:5px solid #fff;width:min(64vw,380px,calc((100cqh - 270px) * .8));filter:none;box-shadow:0 34px 60px rgba(0,0,0,.45),0 8px 16px rgba(0,0,0,.25);background:#111}
+  .peek img.foto-card{aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:4px solid #fff;width:min(64vw,380px);filter:none;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  @media (min-width:960px){
+    .shirt.foto-card{width:min(420px,calc((100cqh - 210px) * .8))}
+    .peek img.foto-card{width:min(420px,calc((100cqh - 210px) * .8))}
+  }
 </style>
 </head>
 <body>
@@ -700,12 +707,12 @@
 </header>
 
 <main id="inicio">
-  <section class="show" aria-roledescription="carrusel" aria-label="Camisetas destacadas">
+  <section class="show" aria-roledescription="carrusel" aria-label="Lo que vendemos">
     <div class="slides" id="slides"></div>
     <div class="show-brand wrap">
       <p class="kicker">San Pedro, Buenos Aires · Envíos a todo el país</p>
       <h1>El <em>Potrero</em></h1>
-      <p class="sub">Ropa de fútbol y botines</p>
+      <p class="sub">Ropa de fútbol, botines y personalizados</p>
     </div>
     <div class="show-ui wrap">
       <div class="show-info" aria-live="polite">
@@ -1153,36 +1160,38 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 
-  // Carrusel de inicio: camisetas completas (fotos de producto recortadas, en img/hero)
-  // wm: escudo (crest) o silueta del país (map) de fondo · k/kt: color del botón y de su texto
+  // Carrusel de inicio: lo que vende el local. img: camiseta recortada (img/hero) · foto: foto de producto (se muestra como tarjeta)
+  // wm: escudo (crest) o silueta (map) de fondo, "" = sin fondo · k/kt: color del botón y de su texto · cat: categoría del catálogo que abre el botón
   let slides = [
-    { big: "Boca", label: "Boca Juniors · Titular", nombre: "Camiseta Boca titular", meta: "Con nombre y número a elección", marca: "adidas", kit: "Camiseta titular", c1: "#1446a8", c2: "#0a2560", k: "#f2b705", kt: "#0a2560", img: "boca", wm: "boca", wmTipo: "crest",
-      facts: [["1905", "Fundación"], ["Xeneize", "Apodo"], ["Argentina", "País"]] },
-    { big: "River", label: "River Plate · Titular", nombre: "Camiseta River titular", meta: "Con nombre y número a elección", marca: "adidas", kit: "Camiseta titular", c1: "#d4152b", c2: "#8e0b1b", k: "#d4152b", kt: "#fff", img: "river", wm: "river", wmTipo: "crest",
-      facts: [["1901", "Fundación"], ["El Millonario", "Apodo"], ["Argentina", "País"]] },
-    { big: "Argentina", label: "Selección Argentina", nombre: "Camiseta Argentina titular", meta: "Tres estrellas · Consultá talles", marca: "adidas", kit: "Camiseta titular", c1: "#6cb2e6", c2: "#2f7fbf", k: "#6cb2e6", kt: "#0b1d33", img: "argentina", wm: "argentina", wmTipo: "map",
-      facts: [["3", "Copas del Mundo"], ["La Albiceleste", "Apodo"], ["1893", "AFA fundada"]] },
+    { big: "Ropa", label: "Ropa de fútbol · Camisetas y shorts", nombre: "Camisetas y shorts", meta: "Clubes argentinos, ascenso, Europa y selecciones", marca: "El Potrero", kit: "Ropa de fútbol", c1: "#2350d6", c2: "#0b1d5c", k: "#ff6b35", kt: "#1c0a03", foto: "img/DeetjUdAAe6.webp", wmUrl: "", cat: "todos",
+      facts: [["Clubes y selecciones", "Camisetas"], ["S a XL", "Talles"], ["Del 4 al 16", "Shorts de chicos"]] },
+    { big: "Botines", label: "Botines · Nike y adidas", nombre: "Botines", meta: "Nike, adidas y más modelos", marca: "El Potrero", kit: "Botines", c1: "#ff3d7f", c2: "#8f0f42", k: "#fff", kt: "#8f0f42", foto: "img/p/botines-03.webp", wmUrl: "", cat: "botines",
+      facts: [["Nike · adidas", "Marcas"], ["Varios modelos", "En el local"], ["Todo el país", "Envíos"]] },
+    { big: "Canilleras", label: "Canilleras personalizadas", nombre: "Canilleras personalizadas", meta: "Con tu foto, nombre o escudo · 10 y 13 cm", marca: "El Potrero", kit: "Personalizadas", c1: "#ff6b35", c2: "#a92e08", k: "#0b1d5c", kt: "#fff", foto: "img/DcJ6ogrmwib.webp", wmUrl: "", cat: "canilleras",
+      facts: [["10 y 13 cm", "Medidas"], ["Tu foto o escudo", "Diseño"], ["A pedido", "Hechas para vos"]] },
+    { big: "Cintas", label: "Cintas de capitán personalizadas", nombre: "Cintas de capitán", meta: "Con el escudo y los colores de tu equipo", marca: "El Potrero", kit: "Personalizadas", c1: "#d4152b", c2: "#5e0912", k: "#fff", kt: "#5e0912", foto: "img/p/cintas-03.webp", wmUrl: "", cat: "cintas",
+      facts: [["Tu escudo", "Diseño"], ["Tus colores", "Personalizadas"], ["Para tu equipo", "A pedido"]] },
   ]
 
   const show = document.querySelector(".show");
   const track = document.getElementById("slides");
   // Camiseta y fondo: archivo local (img/hero) o URL cargada desde el panel
-  const heroImg = (s) => s.imgUrl || "img/hero/" + s.img + ".webp";
+  const heroImg = (s) => s.imgUrl || s.foto || "img/hero/" + s.img + ".webp";
   const heroWm = (s) => s.wmUrl !== undefined ? s.wmUrl : "img/hero/wm-" + s.wm + ".webp";
   let els = [];
   function armarSlides() {
   track.innerHTML = slides.map((s, i) => {
     const n = slides[(i + 1) % slides.length];
     return `
-    <div class="slide${i === 0 ? " on" : ""}" style="--c1:${s.c1};--c2:${s.c2}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}: ${esc(s.nombre)}" ${i ? 'aria-hidden="true"' : ""}>
+    <div class="slide${i === 0 ? " on" : ""}${s.foto ? " s-foto" : ""}" style="--c1:${s.c1};--c2:${s.c2}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}: ${esc(s.nombre)}" ${i ? 'aria-hidden="true"' : ""}>
       <div class="slab" style="background:linear-gradient(160deg,${s.c1} 30%,${s.c2} 100%)"></div>
       ${heroWm(s) ? `<img class="wm ${s.wmTipo === "map" ? "mapa" : "crest"}" src="${esc(heroWm(s))}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ""} decoding="async">` : ""}
       <span class="big" aria-hidden="true">${esc(s.big)}</span>
       <dl class="kfacts" aria-hidden="true">${(s.facts || []).map(([v, t]) => `<div><dt class="sr">${esc(t)}</dt><dd><b>${esc(v)}</b><small>${esc(t)}</small></dd></div>`).join("")}</dl>
       <div class="kit" aria-hidden="true"><b>${esc(s.marca)}</b><span>${esc(s.kit)}</span></div>
       <span class="vlabel" aria-hidden="true">${esc(s.label)}</span>
-      <img class="shirt" src="${esc(heroImg(s))}" alt="${esc(s.nombre)}" width="900" height="1150" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
-      <div class="peek" aria-hidden="true"><img src="${esc(heroImg(n))}" alt="" loading="lazy" decoding="async"><span>${esc(n.big)}</span></div>
+      <img class="shirt${s.foto ? " foto-card" : ""}" src="${esc(heroImg(s))}" alt="${esc(s.nombre)}" width="900" height="1150" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+      <div class="peek" aria-hidden="true"><img${n.foto ? ' class="foto-card"' : ""} src="${esc(heroImg(n))}" alt="" loading="lazy" decoding="async"><span>${esc(n.big)}</span></div>
     </div>`;
   }).join("");
   els = [...track.children];
@@ -1212,8 +1221,15 @@
     $("s-name").textContent = s.nombre;
     $("s-meta").innerHTML = `<span class="m-brand">${esc(s.marca)} · </span>${esc(s.meta)}`;
     show.style.setProperty("--k", s.k); show.style.setProperty("--kt", s.kt);
-    $("s-wa").href = waLink("Hola, vi la web y quería consultar por " + s.nombre);
+    const sw = $("s-wa");
+    if (s.cat) { sw.textContent = "Ver modelos"; sw.href = "#destacados"; sw.removeAttribute("target"); }
+    else { sw.textContent = "Consultar"; sw.href = waLink("Hola, vi la web y quería consultar por " + s.nombre); sw.target = "_blank"; }
   }
+  // "Ver modelos": abre el catálogo filtrado por la categoría de la diapositiva
+  $("s-wa").addEventListener("click", () => {
+    const c = slides[cur].cat;
+    if (c) document.querySelector(`#f-cat [data-cat="${CSS.escape(c)}"]`)?.click();
+  });
   function go(i) { cur = (i + slides.length) % slides.length; render(); schedule(); }
   function schedule() {
     clearTimeout(timer);
