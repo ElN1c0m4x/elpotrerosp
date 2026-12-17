@@ -26,9 +26,9 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  /* Fondo de pasto: textura sacada de una foto de canilleras (img/pasto.webp, se repite sin cortes)
+  /* Fondo de pasto: césped corto visto de arriba (estilo de la referencia del cliente) (img/pasto.webp, se repite sin cortes)
      + velo oscuro para que se lea el contenido */
-  body{background-color:#1d4522;background-image:linear-gradient(rgba(4,12,7,.5),rgba(4,12,7,.5)),url("img/pasto.webp");background-size:auto,420px 420px;color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+  body{background-color:#1d4522;background-image:linear-gradient(rgba(5,14,8,.4),rgba(5,14,8,.4)),url("img/pasto.webp");background-size:auto,380px 380px;color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
   a{color:inherit}
   img{max-width:100%;display:block}
   .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
@@ -78,7 +78,7 @@
     background:radial-gradient(40% 50% at 10% 100%,rgba(255,107,53,.16),transparent 70%)}
   .show-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 60% at 72% 46%,var(--glow,#2350d6),transparent 70%);opacity:.46;transition:opacity .35s ease;will-change:opacity}
   .show-glow.off{opacity:0}
-  .cancha{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+  .cancha{position:absolute;inset:0;width:100%;height:100%;opacity:.4}
   .cancha *{fill:none;stroke:rgba(255,255,255,.62);stroke-width:4}
   .show-grid{display:grid;gap:0;align-items:center}
   .show-txt{display:contents}
@@ -95,8 +95,9 @@
   .show-name{font-family:var(--display);font-size:clamp(2rem,8vw,3.4rem);line-height:.95;text-transform:uppercase;margin:.25em 0 .2em}
   .show-meta{color:#cfd3de;font-size:1rem;margin:0}
   .show-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0 0}
-  .show-facts li{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:999px;padding:.4em .9em;font-size:.82rem;color:var(--muted)}
+  .show-facts li{border:1px solid rgba(255,255,255,.18);background:rgba(6,14,9,.72);border-radius:999px;padding:.4em .9em;font-size:.82rem;color:var(--muted)}
   .show-facts b{color:var(--text);font-weight:700}
+  .show h1,.show .sub,.show-info h2,.show-info p,.show-info .num,.show-kicker,#s-num,#s-name,#s-meta{text-shadow:0 2px 14px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.9)}
   .show-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .show-info.swap{animation:infoIn .6s cubic-bezier(.2,.8,.2,1)}
   @keyframes infoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -128,7 +129,8 @@
     .show{padding:40px 0 34px;min-height:max(660px,calc(100svh - 72px - var(--barra,0px)));display:flex;flex-direction:column;justify-content:center}
     .show > .wrap{width:100%}
     .show-grid{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,96px)}
-    .show-txt{display:block;padding-left:clamp(0px,2vw,32px)}
+    .show-txt{display:block;padding-left:clamp(0px,2vw,32px);position:relative}
+  .show-txt::before{content:"";position:absolute;inset:-60px -90px -40px -120px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(4,10,6,.62),rgba(4,10,6,.35) 60%,transparent)}
     .show-brand{gap:22px}
     .show-brand img{width:clamp(92px,7vw,120px);height:clamp(92px,7vw,120px)}
     .show-brand h1{font-size:clamp(4.6rem,6.8vw,7.6rem)}
