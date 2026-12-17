@@ -12,7 +12,7 @@
 <meta property="og:title" content="El Potrero | Ropa de fútbol y canilleras personalizadas">
 <meta property="og:description" content="Camisetas, botines y canilleras personalizadas. San Martín 680, San Pedro. Envíos a todo el país.">
 <meta property="og:image" content="https://eln1c0m4x.github.io/elpotrerosp/img/DgaGdthkaQm.webp">
-<link rel="preload" as="image" href="img/DeetjUdAAe6.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/m/DeetjUdAAe6.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
   .ico{width:1.2em;height:1.2em;flex:none}
 
   /* Header */
-  header.top{position:sticky;top:0;z-index:20;background:rgba(8,11,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(8,11,20,.97);border-bottom:1px solid var(--line)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo{display:inline-flex;align-items:center;gap:0;font-family:var(--display);font-size:1.7rem;white-space:nowrap;text-decoration:none;letter-spacing:.04em;line-height:1}
   .logo img{flex:none;width:48px;height:48px;margin-right:.45em;border-radius:50%;box-shadow:0 0 0 2px rgba(255,107,53,.55)}
@@ -71,12 +71,12 @@
   .hero{padding:36px 0 56px;border-top:0}
 
   /* Inicio: cancha de noche + mazo de fotos que se reacomoda + pestañas por rubro */
-  @property --c1{syntax:"<color>";inherits:true;initial-value:#2350d6}
-  .show{--c1:#2350d6;position:relative;overflow:hidden;padding:26px 0 18px;border:0;touch-action:pan-y;isolation:isolate;background:#070a12;transition:--c1 1s ease}
+  .show{--c1:#2350d6;position:relative;overflow:hidden;padding:26px 0 18px;border:0;touch-action:pan-y;isolation:isolate;background:#070a12;}
   .show-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(55% 60% at 72% 46%,color-mix(in srgb,var(--c1) 46%,transparent),transparent 70%),
-      radial-gradient(40% 50% at 10% 100%,rgba(255,107,53,.16),transparent 70%),
+    background:radial-gradient(40% 50% at 10% 100%,rgba(255,107,53,.16),transparent 70%),
       repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 90px,transparent 90px 180px),#070a12}
+  .show-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 60% at 72% 46%,var(--glow,#2350d6),transparent 70%);opacity:.46;transition:opacity .35s ease;will-change:opacity}
+  .show-glow.off{opacity:0}
   .cancha{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
   .cancha *{fill:none;stroke:rgba(255,255,255,.09);stroke-width:2}
   .show-grid{display:grid;gap:0;align-items:center}
@@ -102,11 +102,14 @@
   /* Mazo: la foto activa adelante; la siguiente y la anterior asoman detrás, abiertas en abanico */
   .deck{position:relative;width:min(70vw,320px);aspect-ratio:4/5;margin:26px auto 22px}
   .deck figure{position:absolute;inset:0;margin:0;border-radius:22px;overflow:hidden;background:#111;border:4px solid #fff;
-    box-shadow:0 30px 60px rgba(0,0,0,.55);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease;cursor:pointer}
+    box-shadow:0 24px 44px rgba(0,0,0,.5);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease;cursor:pointer;will-change:transform;backface-visibility:hidden}
+  .deck figure::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .5s ease;pointer-events:none}
+  .deck figure[data-pos="1"]::after{opacity:.45}
+  .deck figure[data-pos="-1"]::after{opacity:.6}
   .deck img{width:100%;height:100%;object-fit:cover;display:block}
   .deck figure[data-pos="0"]{z-index:3;transform:rotate(-2deg);cursor:default}
-  .deck figure[data-pos="1"]{z-index:2;transform:translate(24%,-3%) rotate(9deg) scale(.86);filter:brightness(.55)}
-  .deck figure[data-pos="-1"]{z-index:1;transform:translate(-24%,-3%) rotate(-11deg) scale(.82);filter:brightness(.4)}
+  .deck figure[data-pos="1"]{z-index:2;transform:translate(24%,-3%) rotate(9deg) scale(.86)}
+  .deck figure[data-pos="-1"]{z-index:1;transform:translate(-24%,-3%) rotate(-11deg) scale(.82)}
   .deck figure[data-pos="x"]{z-index:0;transform:scale(.7);opacity:0}
   .deck figcaption{position:absolute;left:12px;bottom:12px;background:var(--gold);color:#1c0a03;font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:.55em .8em;border-radius:999px}
   .deck figure:not([data-pos="0"]) figcaption{display:none}
@@ -326,7 +329,7 @@
   @media (min-width:760px){.ft-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}.ft-brand{grid-column:auto}}
 
   /* Barra fija WhatsApp (celular) */
-  .wa-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,11,20,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .wa-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,11,20,.97);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
   .wa-bar .txt{flex:1;font-size:.8rem;line-height:1.25;color:var(--muted)}
   .wa-bar .txt b{display:block;color:var(--text);font-size:.92rem}
   .wa-bar .btn{min-height:46px;padding:.6em 1.1em}
@@ -351,7 +354,7 @@
 
   /* Tarjeta: abrir ficha */
   .card-open{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;color:inherit}
-  .card-open .ver{position:absolute;left:10px;bottom:10px;padding:.35em .8em;border-radius:999px;background:rgba(8,11,20,.78);backdrop-filter:blur(6px);font:700 .72rem var(--body);letter-spacing:.04em;opacity:0;transform:translateY(4px);transition:.2s}
+  .card-open .ver{position:absolute;left:10px;bottom:10px;padding:.35em .8em;border-radius:999px;background:rgba(8,11,20,.86);font:700 .72rem var(--body);letter-spacing:.04em;opacity:0;transform:translateY(4px);transition:.2s}
   .card-open:hover .ver,.card-open:focus-visible .ver{opacity:1;transform:none}
   .card-acts{margin-top:auto;display:flex;gap:8px}
   .card-acts .btn{margin:0}
@@ -721,6 +724,7 @@
     <div class="show-bg" aria-hidden="true">
       <svg class="cancha" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect x="40" y="40" width="1120" height="720"/><line x1="600" y1="40" x2="600" y2="760"/><circle cx="600" cy="400" r="110"/><rect x="980" y="230" width="180" height="340"/><rect x="1100" y="320" width="60" height="160"/><rect x="40" y="230" width="180" height="340"/><rect x="40" y="320" width="60" height="160"/><path d="M980 330a90 90 0 0 0 0 140M220 330a90 90 0 0 1 0 140"/></svg>
     </div>
+    <div class="show-glow" id="s-glow" aria-hidden="true"></div>
     <div class="wrap wrap-wide">
       <div class="show-grid">
         <div class="show-txt">
@@ -814,7 +818,7 @@
       <p class="lead">No solo vendemos canilleras: creamos recuerdos que te acompañan a la cancha. Cada diseño lleva un nombre, una pasión y una historia.</p>
       <div class="pers">
         <article>
-          <img src="img/DgaGdthkaQm.webp" alt="Canilleras personalizadas con fotos y escudos, listas para entregar" width="1080" height="1440" loading="lazy" decoding="async">
+          <img src="img/m/DgaGdthkaQm.webp" alt="Canilleras personalizadas con fotos y escudos, listas para entregar" width="1080" height="1440" loading="lazy" decoding="async">
           <div class="pb">
             <h3>Canilleras personalizadas</h3>
             <p>Con tu foto, tu nombre, el escudo de tu club o el diseño que quieras. En 10 y 13 cm.</p>
@@ -823,7 +827,7 @@
           </div>
         </article>
         <article>
-          <img src="img/p/cintas-05.webp" alt="Cintas de capitán personalizadas con escudo de club" width="1080" height="1920" loading="lazy" decoding="async">
+          <img src="img/m/p-cintas-05.webp" alt="Cintas de capitán personalizadas con escudo de club" width="1080" height="1920" loading="lazy" decoding="async">
           <div class="pb">
             <h3>Cintas de capitán</h3>
             <p>Personalizadas para tu equipo, con nombre y colores.</p>
@@ -832,7 +836,7 @@
           </div>
         </article>
         <article>
-          <img src="img/DfNMvbRzmVB.webp" alt="Estampando una camiseta en la plancha del local" width="640" height="1136" loading="lazy" decoding="async">
+          <img src="img/m/DfNMvbRzmVB.webp" alt="Estampando una camiseta en la plancha del local" width="640" height="1136" loading="lazy" decoding="async">
           <div class="pb">
             <h3>Estampado de camisetas</h3>
             <p>Nombre y número en tu camiseta, como los de tus ídolos.</p>
@@ -842,7 +846,7 @@
         </article>
       </div>
       <div class="cracks">
-        <img src="img/DfiUbteh5uP.webp" alt="Canilleras personalizadas para jugadores de River" width="640" height="1136" loading="lazy" decoding="async">
+        <img src="img/m/DfiUbteh5uP.webp" alt="Canilleras personalizadas para jugadores de River" width="640" height="1136" loading="lazy" decoding="async">
         <div>
           <p class="kicker">Seguimos cumpliendo sueños</p>
           <h3>Nuestras canilleras ya pisaron canchas de primera</h3>
@@ -912,11 +916,11 @@
             loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
         <div class="galeria-local" role="group" aria-label="Fotos del local">
-          <img class="g1" src="img/DcmS36gTaLH.webp" alt="Percheros llenos de camisetas y el mostrador del local" width="640" height="1136" loading="lazy" decoding="async">
-          <img src="img/DdFOtf4z5BA.webp" alt="Entrada del local con camisetas en la vidriera" width="640" height="1136" loading="lazy" decoding="async">
-          <img src="img/Db9bZggAWSC.webp" alt="Atención en el mostrador del local" width="640" height="1136" loading="lazy" decoding="async">
-          <img src="img/DesXfd6TN-S.webp" alt="Camisetas de clubes colgadas en el local" width="640" height="1136" loading="lazy" decoding="async">
-          <img src="img/DayZE7_PjWC.webp" alt="Interior del local" width="640" height="1136" loading="lazy" decoding="async">
+          <img class="g1" src="img/m/DcmS36gTaLH.webp" alt="Percheros llenos de camisetas y el mostrador del local" width="640" height="1136" loading="lazy" decoding="async">
+          <img src="img/m/DdFOtf4z5BA.webp" alt="Entrada del local con camisetas en la vidriera" width="640" height="1136" loading="lazy" decoding="async">
+          <img src="img/m/Db9bZggAWSC.webp" alt="Atención en el mostrador del local" width="640" height="1136" loading="lazy" decoding="async">
+          <img src="img/m/DesXfd6TN-S.webp" alt="Camisetas de clubes colgadas en el local" width="640" height="1136" loading="lazy" decoding="async">
+          <img src="img/m/DayZE7_PjWC.webp" alt="Interior del local" width="640" height="1136" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -1129,7 +1133,7 @@
   ];
   productosLocal.forEach((p) => {
     const hl = p.post.startsWith("hl-");
-    p.foto = hl ? "img/p/" + p.post.slice(3) + ".webp" : "img/" + p.post + ".webp";
+    p.foto = hl ? "img/m/p-" + p.post.slice(3) + ".webp" : "img/m/" + p.post + ".webp"; // copias livianas de 640 px (originales en img/ e img/p/)
     p.fotos = [p.foto]; p.ig = hl ? null : p.post; p.likes = 0; p.talles = p.talles || (p.tl ? p.tl.join(" ") : null);
   });
   let productos = productosLocal;
@@ -1175,13 +1179,13 @@
   // Carrusel de inicio: un rubro por diapositiva. foto: imagen · c1: color de fondo · cat: categoría que abre "Ver modelos"
   // facts: hasta 3 datos [valor, texto]. (big = nombre corto de la pestaña)
   let slides = [
-    { big: "Ropa", label: "Ropa de fútbol", nombre: "Camisetas y shorts", meta: "Clubes argentinos, ascenso, Europa y selecciones", marca: "El Potrero", kit: "Ropa de fútbol", c1: "#2350d6", c2: "#0b1d5c", k: "#ff6b35", kt: "#1c0a03", foto: "img/DeetjUdAAe6.webp", wmUrl: "", cat: "todos",
+    { big: "Ropa", label: "Ropa de fútbol", nombre: "Camisetas y shorts", meta: "Clubes argentinos, ascenso, Europa y selecciones", marca: "El Potrero", kit: "Ropa de fútbol", c1: "#2350d6", c2: "#0b1d5c", k: "#ff6b35", kt: "#1c0a03", foto: "img/m/DeetjUdAAe6.webp", wmUrl: "", cat: "todos",
       facts: [["Clubes y selecciones", "Camisetas"], ["S a XL", "Talles"], ["Del 4 al 16", "Shorts de chicos"]] },
-    { big: "Botines", label: "Botines", nombre: "Botines", meta: "Nike, adidas y más modelos", marca: "El Potrero", kit: "Botines", c1: "#ff3d7f", c2: "#8f0f42", k: "#fff", kt: "#8f0f42", foto: "img/p/botines-03.webp", wmUrl: "", cat: "botines",
+    { big: "Botines", label: "Botines", nombre: "Botines", meta: "Nike, adidas y más modelos", marca: "El Potrero", kit: "Botines", c1: "#ff3d7f", c2: "#8f0f42", k: "#fff", kt: "#8f0f42", foto: "img/m/p-botines-03.webp", wmUrl: "", cat: "botines",
       facts: [["Nike · adidas", "Marcas"], ["Varios modelos", "En el local"], ["Todo el país", "Envíos"]] },
-    { big: "Canilleras", label: "Canilleras personalizadas", nombre: "Canilleras personalizadas", meta: "Con tu foto, nombre o escudo · 10 y 13 cm", marca: "El Potrero", kit: "Personalizadas", c1: "#ff6b35", c2: "#a92e08", k: "#0b1d5c", kt: "#fff", foto: "img/DcJ6ogrmwib.webp", wmUrl: "", cat: "canilleras",
+    { big: "Canilleras", label: "Canilleras personalizadas", nombre: "Canilleras personalizadas", meta: "Con tu foto, nombre o escudo · 10 y 13 cm", marca: "El Potrero", kit: "Personalizadas", c1: "#ff6b35", c2: "#a92e08", k: "#0b1d5c", kt: "#fff", foto: "img/m/DcJ6ogrmwib.webp", wmUrl: "", cat: "canilleras",
       facts: [["10 y 13 cm", "Medidas"], ["Tu foto o escudo", "Diseño"], ["A pedido", "Hechas para vos"]] },
-    { big: "Cintas", label: "Cintas personalizadas", nombre: "Cintas de capitán", meta: "Con el escudo y los colores de tu equipo", marca: "El Potrero", kit: "Personalizadas", c1: "#d4152b", c2: "#5e0912", k: "#fff", kt: "#5e0912", foto: "img/p/cintas-03.webp", wmUrl: "", cat: "cintas",
+    { big: "Cintas", label: "Cintas personalizadas", nombre: "Cintas de capitán", meta: "Con el escudo y los colores de tu equipo", marca: "El Potrero", kit: "Personalizadas", c1: "#d4152b", c2: "#5e0912", k: "#fff", kt: "#5e0912", foto: "img/m/p-cintas-03.webp", wmUrl: "", cat: "cintas",
       facts: [["Tu escudo", "Diseño"], ["Tus colores", "Personalizadas"], ["Para tu equipo", "A pedido"]] },
   ]
 
@@ -1197,11 +1201,13 @@
   function armarSlides() {
     track.innerHTML = slides.map((s, i) => `
       <figure data-i="${i}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}: ${esc(s.nombre)}">
-        <img src="${esc(heroImg(s))}" alt="${esc(s.nombre)}" width="720" height="900" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+        <img src="${esc(heroImg(s))}" alt="${esc(s.nombre)}" width="720" height="900" ${i ? "" : 'fetchpriority="high"'} decoding="async">
         <figcaption>${esc(s.label || s.nombre)}</figcaption>
       </figure>`).join("");
     tabs.innerHTML = slides.map((s, i) => `<button type="button" role="tab" data-i="${i}"><small>${dos(i + 1)}</small>${esc(s.big)}<i></i></button>`).join("");
     els = [...track.children]; tabEls = [...tabs.children];
+    // Decodificar todas las fotos antes de que roten (evita el tirón al pasar a una nueva)
+    track.querySelectorAll("img").forEach((im) => im.decode?.().catch(() => {}));
   }
   armarSlides();
 
@@ -1215,7 +1221,12 @@
     tabEls.forEach((t, i) => { t.setAttribute("aria-selected", i === cur); t.classList.remove("run"); });
     void tabs.offsetWidth;
     tabEls[cur].classList.add("run");
-    show.style.setProperty("--c1", s.c1 || "#2350d6");
+    const glow = $("s-glow"), color = s.c1 || "#2350d6";
+    if (!anim) glow.style.setProperty("--glow", color);
+    else if (glow.style.getPropertyValue("--glow") !== color) {
+      glow.classList.add("off");
+      setTimeout(() => { glow.style.setProperty("--glow", color); glow.classList.remove("off"); }, 350);
+    }
     $("s-num").textContent = dos(cur + 1) + " / " + dos(n);
     $("s-name").textContent = s.nombre;
     $("s-meta").textContent = s.meta;
@@ -1778,20 +1789,20 @@
   // ---- Clientes: carrusel largo automático ----
   // tipo: "foto" (4:5), "historia" (9:16) o "texto". img: ruta de la foto (ej. "img/clientes/juan.jpg"); null = espacio marcado.
   let clientes = [
-    { tipo: "foto", img: "img/DhB952MgAZb.webp", alt: "Jugadores con su compra del Potrero" },
-    { tipo: "foto", img: "img/Df3H_Hym-XU.webp", alt: "Entrega de canilleras personalizadas a un jugador de Boca" },
-    { tipo: "foto", img: "img/DhBDVKoG59g.webp", alt: "Clientes con sus bolsas del Potrero" },
-    { tipo: "foto", img: "img/DfXxnDuT0df.webp", alt: "Jugadores de la Selección Sub 17 con sus canilleras" },
-    { tipo: "foto", img: "img/Dg-YAO9GxjJ.webp", alt: "Cliente con su bolsa del Potrero" },
-    { tipo: "foto", img: "img/Dgqcv2agOOb.webp", alt: "Clientes con su compra del Potrero" },
-    { tipo: "foto", img: "img/DfxLYsIG5JM.webp", alt: "Cliente con su compra del Potrero" },
-    { tipo: "foto", img: "img/DgfamIYANd5.webp", alt: "Jugadores con sus bolsas del Potrero" },
-    { tipo: "foto", img: "img/Dfqf14xgIMm.webp", alt: "Clientes con su compra del Potrero" },
-    { tipo: "foto", img: "img/Dez5Cdmm4DL.webp", alt: "Clientes con su compra del Potrero" },
-    { tipo: "foto", img: "img/Dd-BrnIAOp8.webp", alt: "Chico con la camiseta de Argentina" },
-    { tipo: "foto", img: "img/DfFeTgKGyh6.webp", alt: "Cliente con su compra del Potrero" },
-    { tipo: "foto", img: "img/DbhODJBAGqE.webp", alt: "Clientes en el local con un cuadro de Messi" },
-    { tipo: "historia", img: "img/DfPlxPXT6dm.webp", alt: "Cliente con la camiseta de Boca" },
+    { tipo: "foto", img: "img/m/DhB952MgAZb.webp", alt: "Jugadores con su compra del Potrero" },
+    { tipo: "foto", img: "img/m/Df3H_Hym-XU.webp", alt: "Entrega de canilleras personalizadas a un jugador de Boca" },
+    { tipo: "foto", img: "img/m/DhBDVKoG59g.webp", alt: "Clientes con sus bolsas del Potrero" },
+    { tipo: "foto", img: "img/m/DfXxnDuT0df.webp", alt: "Jugadores de la Selección Sub 17 con sus canilleras" },
+    { tipo: "foto", img: "img/m/Dg-YAO9GxjJ.webp", alt: "Cliente con su bolsa del Potrero" },
+    { tipo: "foto", img: "img/m/Dgqcv2agOOb.webp", alt: "Clientes con su compra del Potrero" },
+    { tipo: "foto", img: "img/m/DfxLYsIG5JM.webp", alt: "Cliente con su compra del Potrero" },
+    { tipo: "foto", img: "img/m/DgfamIYANd5.webp", alt: "Jugadores con sus bolsas del Potrero" },
+    { tipo: "foto", img: "img/m/Dfqf14xgIMm.webp", alt: "Clientes con su compra del Potrero" },
+    { tipo: "foto", img: "img/m/Dez5Cdmm4DL.webp", alt: "Clientes con su compra del Potrero" },
+    { tipo: "foto", img: "img/m/Dd-BrnIAOp8.webp", alt: "Chico con la camiseta de Argentina" },
+    { tipo: "foto", img: "img/m/DfFeTgKGyh6.webp", alt: "Cliente con su compra del Potrero" },
+    { tipo: "foto", img: "img/m/DbhODJBAGqE.webp", alt: "Clientes en el local con un cuadro de Messi" },
+    { tipo: "historia", img: "img/m/DfPlxPXT6dm.webp", alt: "Cliente con la camiseta de Boca" },
   ];
   const tr = $("cl-track");
   let cls = [];
@@ -2042,7 +2053,7 @@
     const c = document.createElement("canvas");
     c.className = "tema-fx"; c.setAttribute("aria-hidden", "true");
     document.body.appendChild(c);
-    const ctx = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+    const ctx = c.getContext("2d"), dpr = Math.min(1.5, devicePixelRatio || 1);
     let W = 0, H = 0;
     const medir = () => { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     medir(); addEventListener("resize", medir);
