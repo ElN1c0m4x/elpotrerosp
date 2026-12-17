@@ -429,8 +429,8 @@
   .cart-total{display:flex;justify-content:space-between;align-items:center}
   .cart-foot .note{font-size:.78rem;margin:0}
   #contacto .facts{margin-top:22px}
-  .local-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
-  .local-head .hero-ctas{margin:0}
+  #contacto .hero-ctas{margin-bottom:0}
+  #local{scroll-margin-top:90px}
   .galeria-local{display:grid;gap:10px;grid-template-columns:1fr 1fr;grid-auto-rows:160px}
   .galeria-local img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
   .galeria-local .g1{grid-row:span 2}
@@ -883,19 +883,22 @@
     <div class="cl-track" id="cl-track" aria-roledescription="carrusel" aria-label="Fotos de clientes"></div>
   </section>
 
-  <section id="local">
+  <section id="contacto">
     <div class="wrap">
-      <div class="local-head">
-        <div>
-        <p class="kicker">Te esperamos en el potrero</p>
-        <h2>Nuestro local</h2>
-        <p class="lead">San Martín 680, San Pedro, Buenos Aires.<br>De 9 a 12:30 hs y de 16:30 a 20 hs. Días: <span class="falta">A confirmar</span></p>
-        </div>
-        <div class="hero-ctas">
-          <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=-33.68076%2C-59.66027" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
-        </div>
+      <p class="kicker">Escribinos o vení</p>
+      <h2>Contacto y local</h2>
+      <p class="lead">Ropa de fútbol, botines, shorts, canilleras y cintas personalizadas. Vení al local o hacé tu pedido: enviamos a todo el país.</p>
+      <ul class="facts">
+        <li><svg class="ico"><use href="#i-pin"/></svg><div><b>Local</b>San Martín 680, San Pedro, Buenos Aires</div></li>
+        <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Horarios</b>9 a 12:30 y 16:30 a 20 hs · Días: <span class="falta">A confirmar</span></div></li>
+        <li><svg class="ico"><use href="#i-truck"/></svg><div><b>Envíos</b>A todo el país por Correo OCA</div></li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn btn-gold js-wa" data-msg="Hola, vi la web y quería hacer una consulta" href="#"><svg class="ico js-canal-ico"><use href="#i-wa"/></svg><span class="js-canal">WhatsApp</span></a>
+        <a class="btn btn-ghost js-ig-extra" href="https://www.instagram.com/elpotrerosp_/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
+        <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=-33.68076%2C-59.66027" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Cómo llegar</a>
       </div>
-      <div class="local">
+      <div class="local" id="local">
         <div class="map">
           <iframe title="Mapa: El Potrero, San Martín 680, San Pedro, Buenos Aires"
             src="https://maps.google.com/maps?q=-33.68076,-59.66027&amp;z=17&amp;output=embed"
@@ -908,23 +911,6 @@
           <img src="img/DesXfd6TN-S.webp" alt="Camisetas de clubes colgadas en el local" width="640" height="1136" loading="lazy" decoding="async">
           <img src="img/DayZE7_PjWC.webp" alt="Interior del local" width="640" height="1136" loading="lazy" decoding="async">
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto">
-    <div class="wrap">
-      <p class="kicker">Escribinos o vení</p>
-      <h2>Contacto</h2>
-      <p class="lead">Ropa de fútbol, botines, shorts, canilleras y cintas personalizadas. Vení al local o hacé tu pedido: enviamos a todo el país.</p>
-      <ul class="facts">
-        <li><svg class="ico"><use href="#i-pin"/></svg><div><b>Local</b>San Martín 680, San Pedro</div></li>
-        <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Horarios</b>9 a 12:30 y 16:30 a 20 hs</div></li>
-        <li><svg class="ico"><use href="#i-truck"/></svg><div><b>Envíos</b>A todo el país por Correo OCA</div></li>
-      </ul>
-      <div class="hero-ctas">
-        <a class="btn btn-gold js-wa" data-msg="Hola, vi la web y quería hacer una consulta" href="#"><svg class="ico js-canal-ico"><use href="#i-wa"/></svg><span class="js-canal">WhatsApp</span></a>
-        <a class="btn btn-ghost js-ig-extra" href="https://www.instagram.com/elpotrerosp_/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
       </div>
     </div>
   </section>
@@ -2202,7 +2188,7 @@
 
     // Aparecen al hacer scroll, en cascada
     if (reduce || !("IntersectionObserver" in window)) return;
-    const sel = "section .kicker, section h2, section .lead, .two .panel, .facts li, .local-head .hero-ctas, .local .map, .galeria-local img, .cl-track, .toolbar, .ft-grid > *, .ft-bottom";
+    const sel = "section .kicker, section h2, section .lead, .two .panel, .facts li, .local .map, .galeria-local img, .cl-track, .toolbar, .ft-grid > *, .ft-bottom";
     const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest(".show") && el.getBoundingClientRect().top > innerHeight);
     els.forEach((el) => {
       const hermanos = [...el.parentElement.children].filter((x) => x.matches(sel));
