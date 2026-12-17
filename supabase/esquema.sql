@@ -33,6 +33,9 @@ create table if not exists public.productos (
   creado timestamptz not null default now()
 );
 alter table public.productos enable row level security;
+-- Permisos de la API (los proyectos nuevos de Supabase ya no los dan solos; RLS decide qué filas)
+grant select on public.productos to anon, authenticated;
+grant insert, update, delete on public.productos to authenticated;
 
 drop policy if exists "web ve productos activos" on public.productos;
 create policy "web ve productos activos" on public.productos
