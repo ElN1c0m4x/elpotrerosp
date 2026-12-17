@@ -640,14 +640,15 @@
   .con-deco > :not(.deco-capa){position:relative;z-index:1}
   .deco-capa{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
   .deco{position:absolute;width:var(--tam);height:var(--tam);color:var(--c);opacity:0;transform:translateY(50px) rotate(calc(var(--r) - 20deg)) scale(.6);transition:opacity .8s var(--dl), transform 1.4s cubic-bezier(.2,.7,.2,1) var(--dl)}
-  .deco svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-  .deco svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease calc(var(--dl) + .2s)}
-  .deco.in{opacity:.26;transform:rotate(var(--r))}
+  .deco svg{width:100%;height:100%;fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:4.2;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 3px rgba(0,0,0,.6));stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+  .deco svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease calc(var(--dl) + .2s),fill-opacity 1s ease calc(var(--dl) + 2s)}
+  .deco.in{opacity:.95;transform:rotate(var(--r))}
+  .deco.in svg *{fill-opacity:.22}
   .deco.in svg *{stroke-dashoffset:0}
   .deco.in svg{animation:decoFlota 7s ease-in-out calc(var(--dl) + 2.6s) infinite alternate}
   @keyframes decoFlota{from{transform:translateY(0) rotate(0)}to{transform:translateY(-12px) rotate(4deg)}}
   @media (max-width:700px){.deco{width:calc(var(--tam) * .7);height:calc(var(--tam) * .7)}.deco:nth-child(n+3){display:none}}
-  @media (prefers-reduced-motion:reduce){.deco{transition:none;opacity:.2;transform:rotate(var(--r))}.deco svg *{stroke-dashoffset:0;transition:none}.deco svg{animation:none !important}}
+  @media (prefers-reduced-motion:reduce){.deco{transition:none;opacity:.9;transform:rotate(var(--r))}.deco svg *{stroke-dashoffset:0;fill-opacity:.22;transition:none}.deco svg{animation:none !important}}
   html.t-navidad .card::before{content:"";position:absolute;left:-2px;right:-2px;top:-1px;height:13px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v6c-8 0-10 6-18 6s-8-7-16-7-10 6-20 6-10-7-20-7-12 9-22 9S12 6 0 7z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
   html.t-navidad .fab-wa{position:relative}
   html.t-navidad .fab-wa::after{content:"";position:absolute;right:-6px;top:-12px;width:30px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M5 26C10 10 22 1 34 7c-4 5-6 11-4 19z' fill='%23d6322f'/%3E%3Crect x='2' y='23' width='33' height='9' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='35' cy='7' r='4.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(18deg) scaleX(-1)}
@@ -2013,7 +2014,7 @@
     etiqueta: '<path d="M10 50 44 16h40v40L50 90Z"/><circle cx="70" cy="30" r="6"/>',
   };
   const DECO_TEMA = {
-    navidad: [["arbol", "estrella", "regalo", "campana", "copo"], ["#ff5a5a", "#3ecf8e", "#ffd34d", "#ffffff"]],
+    navidad: [["arbol", "estrella", "regalo", "campana", "copo"], ["#ff4040", "#ffd34d", "#ffffff", "#ff7a7a"]],
     anio: [["copas", "fuegos", "reloj", "estrella"], ["#ff6b35", "#f4f1ea", "#ffd34d"]],
     pascua: [["huevo", "conejo", "flor"], ["#f7b6c8", "#b8e0d2", "#c9b8f0", "#fde2a7"]],
     sanvalentin: [["corazon", "flor"], ["#ff7a93", "#e63950"]],
@@ -2041,7 +2042,7 @@
       for (let k = 0; k < cuantos; k++) {
         const [pos, r] = LUGARES[(k + si) % LUGARES.length];
         const forma = formas[n % formas.length], col = cols[(n * 3 + si) % cols.length];
-        const tam = 70 + ((n * 37) % 80);
+        const tam = 100 + ((n * 37) % 90);
         capa.insertAdjacentHTML("beforeend", `<span class="deco" style="${pos};--tam:${tam}px;--r:${r}deg;--c:${col};--dl:${k * 0.25}s"><svg viewBox="0 0 100 100">${DIBUJOS[forma]}</svg></span>`);
         n++;
       }
@@ -2063,13 +2064,13 @@
     medir(); addEventListener("resize", medir);
     const COL = colores || { nieve: ["#ffffff"], confeti: ["#ff6b35", "#f4f1ea", "#ffd34d", "#ff8a5c", "#ff6b6b", "#6cb2e6"], huevos: ["#f7b6c8", "#b8e0d2", "#fde2a7", "#c9b8f0", "#a8d8f0"] }[tipo];
     const sube = tipo === "globos";
-    const R = { nieve: [3.5, 6.5], huevos: [5, 4], corazones: [5, 4], pelotas: [5, 3], flores: [5, 3], globos: [9, 5] }[tipo] || [4, 4];
+    const R = { nieve: [5, 7.5], huevos: [5, 4], corazones: [5, 4], pelotas: [5, 3], flores: [5, 3], globos: [9, 5] }[tipo] || [4, 4];
     const V = { nieve: [0.4, 0.9], huevos: [0.6, 0.7], corazones: [0.6, 0.7], pelotas: [0.7, 0.8], flores: [0.5, 0.7], globos: [0.5, 0.6] }[tipo] || [1, 1.4];
     const nueva = (ini) => ({
       x: Math.random() * W, y: ini ? Math.random() * H : sube ? H + 30 : -20,
       r: R[0] + Math.random() * R[1], vy: (V[0] + Math.random() * V[1]) * (sube ? -1 : 1),
       vx: (Math.random() - 0.5) * 0.6, a: Math.random() * 6.28, va: (Math.random() - 0.5) * (sube ? 0.02 : tipo === "nieve" ? 0.03 : 0.08),
-      col: COL[Math.floor(Math.random() * COL.length)], o: tipo === "nieve" ? 0.45 + Math.random() * 0.5 : 0.85,
+      col: COL[Math.floor(Math.random() * COL.length)], o: tipo === "nieve" ? 0.8 + Math.random() * 0.2 : 0.85,
       // nieve: 4 diseños de copo + puntitos chicos (más lejos) para dar profundidad
       v: Math.random() < 0.3 ? -1 : Math.floor(Math.random() * 4),
     });
@@ -2101,7 +2102,7 @@
       if (v === 1) { g.beginPath(); g.arc(0, 0, 4, 0, 6.28); g.fill(); }
       return k;
     });
-    const ps = Array.from({ length: innerWidth < 700 ? (sube ? 12 : 26) : (sube ? 20 : 50) }, () => nueva(true));
+    const ps = Array.from({ length: innerWidth < 700 ? (sube ? 12 : 36) : (sube ? 20 : 75) }, () => nueva(true));
     const forma = {
       nieve: (p) => {
         if (p.v < 0) { ctx.beginPath(); ctx.arc(0, 0, p.r * 0.35, 0, 6.28); ctx.fill(); return; }
