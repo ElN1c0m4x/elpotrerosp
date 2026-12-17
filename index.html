@@ -103,18 +103,19 @@
   .show-info.swap{animation:infoIn .6s cubic-bezier(.2,.8,.2,1)}
   @keyframes infoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   /* Mazo: la foto activa adelante; la siguiente y la anterior asoman detrás, abiertas en abanico */
-  .deck{position:relative;width:min(70vw,320px);aspect-ratio:4/5;margin:26px auto 22px}
-  .deck figure{position:absolute;inset:0;margin:0;border-radius:22px;overflow:hidden;background:#111;border:4px solid #fff;
-    box-shadow:0 24px 44px rgba(0,0,0,.5);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease;cursor:pointer;will-change:transform;backface-visibility:hidden}
+  .deck{position:relative;width:min(80vw,340px);aspect-ratio:1;margin:26px auto 22px}
+  .deck figure{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;background:#111;border:0;
+    box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease;cursor:pointer;will-change:transform;backface-visibility:hidden}
   .deck figure::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .5s ease;pointer-events:none}
-  .deck figure[data-pos="1"]::after{opacity:.45}
-  .deck figure[data-pos="-1"]::after{opacity:.6}
-  .deck img{width:100%;height:100%;object-fit:cover;display:block}
+  .deck figure[data-pos="1"]::after{opacity:.3}
+  .deck figure[data-pos="-1"]::after{opacity:.42}
+  .deck img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.18) contrast(1.06)}
+  .deck figure[data-pos="0"]{box-shadow:0 34px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14),0 0 60px rgba(255,107,53,.35)}
   .deck figure[data-pos="0"]{z-index:3;transform:rotate(-2deg);cursor:default}
   .deck figure[data-pos="1"]{z-index:2;transform:translate(24%,-3%) rotate(9deg) scale(.86)}
   .deck figure[data-pos="-1"]{z-index:1;transform:translate(-24%,-3%) rotate(-11deg) scale(.82)}
   .deck figure[data-pos="x"]{z-index:0;transform:scale(.7);opacity:0}
-  .deck figcaption{position:absolute;left:12px;bottom:12px;background:var(--gold);color:#1c0a03;font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:.55em .8em;border-radius:999px}
+  .deck figcaption{position:absolute;left:14px;top:14px;z-index:1;background:var(--gold);color:#1c0a03;font:800 clamp(.85rem,1.4vw,1.05rem)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:.6em 1em;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   .deck figure:not([data-pos="0"]) figcaption{display:none}
   .show-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
   .show-tabs button{all:unset;cursor:pointer;display:block;padding:10px 0 0;border-top:2px solid rgba(255,255,255,.14);position:relative;font:700 .74rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .3s}
@@ -130,7 +131,7 @@
     .show{padding:40px 0 34px;min-height:max(660px,calc(100svh - 72px - var(--barra,0px)));display:flex;flex-direction:column;justify-content:center}
     .show > .wrap{width:100%}
     .show-grid{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,96px)}
-    .show-txt{display:block;padding-left:clamp(0px,2vw,32px);position:relative}
+    .show-txt{display:block;padding-left:clamp(0px,2vw,32px);position:relative;z-index:4}
   .show-txt::before{content:"";position:absolute;inset:-60px -90px -40px -120px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(4,10,6,.62),rgba(4,10,6,.35) 60%,transparent)}
     .show-brand{gap:22px}
     .show-brand img{width:clamp(92px,7vw,120px);height:clamp(92px,7vw,120px)}
@@ -139,9 +140,9 @@
     .show-name{font-size:clamp(3rem,3.8vw,4.4rem)}
     .show-meta{font-size:1.1rem}
     .show-facts li{font-size:.9rem}
-    .deck{width:min(520px,calc((100svh - 72px - var(--barra,0px) - 220px) * .8));margin:0 auto}
-    .deck figure[data-pos="1"]{transform:translate(30%,-2%) rotate(9deg) scale(.86)}
-    .deck figure[data-pos="-1"]{transform:translate(-30%,-2%) rotate(-11deg) scale(.82)}
+    .deck{width:min(470px,calc(100svh - 72px - var(--barra,0px) - 270px));margin:0 auto}
+    .deck figure[data-pos="1"]{transform:translate(22%,-2%) rotate(8deg) scale(.86)}
+    .deck figure[data-pos="-1"]{transform:translate(-20%,-2%) rotate(-9deg) scale(.82)}
     .show-info{margin-top:40px;max-width:620px}
     .show-tabs{margin-top:44px;gap:24px;padding:0 clamp(0px,2vw,32px)}
     .show-tabs button{font-size:.82rem;padding-top:14px}
@@ -1206,7 +1207,7 @@
   function armarSlides() {
     track.innerHTML = slides.map((s, i) => `
       <figure data-i="${i}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${slides.length}: ${esc(s.nombre)}">
-        <img src="${esc(heroImg(s))}" alt="${esc(s.nombre)}" width="720" height="900" ${i ? "" : 'fetchpriority="high"'} decoding="async">
+        <img src="${esc(heroImg(s))}" alt="${esc(s.nombre)}" width="720" height="720" ${i ? "" : 'fetchpriority="high"'} decoding="async">
         <figcaption>${esc(s.label || s.nombre)}</figcaption>
       </figure>`).join("");
     tabs.innerHTML = slides.map((s, i) => `<button type="button" role="tab" data-i="${i}"><small>${dos(i + 1)}</small>${esc(s.big)}<i></i></button>`).join("");
