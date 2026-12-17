@@ -669,6 +669,8 @@
     .pers{grid-template-columns:repeat(3,1fr)}
     .cracks{grid-template-columns:200px 1fr;padding:22px 28px}
   }
+  .mas-wrap{display:flex;justify-content:center;margin-top:28px}
+  .mas-wrap .btn span{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -788,6 +790,7 @@
           </div>
           <div class="f-active" id="f-active"></div>
           <div class="grid" id="productos"></div>
+          <div class="mas-wrap" id="f-mas-wrap" hidden><button type="button" class="btn btn-ghost" id="f-mas">Ver más productos <span id="f-mas-n"></span></button></div>
           <div class="empty" id="f-empty" hidden>
             <p>No encontramos productos con esos filtros.</p>
             <p>Tenemos mucho más en el local: <a class="js-wa" data-msg="Hola, vi la web y no encontré lo que busco" href="#">preguntanos</a> o <button type="button" class="linkbtn" id="f-clear2">limpiá los filtros</button>.</p>
@@ -1313,6 +1316,14 @@
 
   const grid = document.getElementById("productos");
   productos.forEach((p, i) => { p.i = i; });
+  // "Destacados" intercala rubros (camiseta, botín, canillera, short, cinta, guantes...) para mostrar variedad
+  const RUBROS = ["camisetas", "botines", "canilleras", "shorts", "cintas", "arquero"];
+  const rubro = (p) => RUBROS.includes(p.cat) ? p.cat : "camisetas";
+  const vistos = {};
+  productos.forEach((p) => { const r = rubro(p), k = vistos[r] = (vistos[r] ?? -1) + 1; p.rr = k * RUBROS.length + RUBROS.indexOf(r); });
+  // Se muestran de a POR_PAG para que el catálogo no sea eterno
+  const POR_PAG = 8;
+  let lim = POR_PAG;
   grid.innerHTML = productos.map((p, i) => `
     <article class="card" id="p-${p.post}" data-i="${i}">
       <button type="button" class="card-open" data-open="${i}" aria-label="Ver ${esc(p.nombre)} y elegir talle"><img class="foto" src="${esc(p.foto)}" alt="" width="1080" height="1350" ${i < 4 ? "" : 'loading="lazy"'} decoding="async"><span class="ver">Ver talles</span></button>
@@ -1379,15 +1390,19 @@
       `<button type="button" class="f-talle" data-talle="${t}" aria-pressed="${st.talle === t}">${t}</button>`).join("");
   }
 
-  function update() {
+  function update(mas) {
+    lim = mas ? lim + POR_PAG : POR_PAG;
     const vis = productos.filter((p) => pasa(p));
     const orden = [...vis].sort((a, b) =>
       st.sort === "likes" ? b.likes - a.likes :
       st.sort === "az" ? a.nombre.localeCompare(b.nombre, "es") :
-      st.sort === "precio-asc" ? (a.precio ?? Infinity) - (b.precio ?? Infinity) : a.i - b.i);
-    const set = new Set(vis);
+      st.sort === "precio-asc" ? (a.precio ?? Infinity) - (b.precio ?? Infinity) : a.rr - b.rr);
+    const set = new Set(orden.slice(0, lim));
     cards.forEach((c) => { c.hidden = !set.has(productos[c.dataset.i]); });
     orden.forEach((p) => grid.appendChild(cards[p.i]));
+    const resto = vis.length - Math.min(lim, vis.length);
+    document.getElementById("f-mas-wrap").hidden = resto <= 0;
+    document.getElementById("f-mas-n").textContent = "(" + resto + (resto === 1 ? " más)" : " más)");
     document.getElementById("f-n").textContent = vis.length;
     document.getElementById("f-n2").textContent = vis.length + (vis.length === 1 ? " producto" : " productos");
     document.getElementById("f-empty").hidden = vis.length > 0;
@@ -1426,6 +1441,7 @@
   });
   document.getElementById("f-q").addEventListener("input", (e) => { st.q = e.target.value.trim(); update(); });
   document.getElementById("f-sort").addEventListener("change", (e) => { st.sort = e.target.value; update(); });
+  document.getElementById("f-mas").addEventListener("click", () => update(true));
   document.getElementById("f-active").addEventListener("click", (e) => {
     const k = e.target.closest(".f-pill")?.dataset.k;
     if (!k) return;
