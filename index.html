@@ -120,15 +120,23 @@
   .show.paused .show-tabs button.run i{animation-play-state:paused}
   @keyframes tabRun{to{transform:scaleX(1)}}
   @media (min-width:960px){
-    .show{padding:48px 0 40px}
-    .show-grid{grid-template-columns:1.05fr .95fr;gap:40px}
-    .show-txt{display:block}
-    .show-brand img{width:92px;height:92px}
-    .deck{width:min(400px,calc((100svh - 260px) * .8));margin:0 auto}
+    /* Ocupa toda la primera pantalla (menos encabezado y barra de temporada) y más ancho */
+    .show{padding:40px 0 34px;min-height:max(660px,calc(100svh - 72px - var(--barra,0px)));display:flex;flex-direction:column;justify-content:center}
+    .show > .wrap{width:100%}
+    .show-grid{grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,96px)}
+    .show-txt{display:block;padding-left:clamp(0px,2vw,32px)}
+    .show-brand{gap:22px}
+    .show-brand img{width:clamp(92px,7vw,120px);height:clamp(92px,7vw,120px)}
+    .show-brand h1{font-size:clamp(4.6rem,6.8vw,7.6rem)}
+    .show .sub{font-size:clamp(1.3rem,1.6vw,1.7rem)}
+    .show-name{font-size:clamp(3rem,3.8vw,4.4rem)}
+    .show-meta{font-size:1.1rem}
+    .show-facts li{font-size:.9rem}
+    .deck{width:min(520px,calc((100svh - 72px - var(--barra,0px) - 220px) * .8));margin:0 auto}
     .deck figure[data-pos="1"]{transform:translate(30%,-2%) rotate(9deg) scale(.86)}
     .deck figure[data-pos="-1"]{transform:translate(-30%,-2%) rotate(-11deg) scale(.82)}
-    .show-info{margin-top:34px;max-width:520px}
-    .show-tabs{margin-top:34px;gap:18px}
+    .show-info{margin-top:40px;max-width:620px}
+    .show-tabs{margin-top:44px;gap:24px;padding:0 clamp(0px,2vw,32px)}
     .show-tabs button{font-size:.82rem;padding-top:14px}
   }
   .hero .lead{font-size:1.08rem;color:#cfcac1}
@@ -713,7 +721,7 @@
     <div class="show-bg" aria-hidden="true">
       <svg class="cancha" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect x="40" y="40" width="1120" height="720"/><line x1="600" y1="40" x2="600" y2="760"/><circle cx="600" cy="400" r="110"/><rect x="980" y="230" width="180" height="340"/><rect x="1100" y="320" width="60" height="160"/><rect x="40" y="230" width="180" height="340"/><rect x="40" y="320" width="60" height="160"/><path d="M980 330a90 90 0 0 0 0 140M220 330a90 90 0 0 1 0 140"/></svg>
     </div>
-    <div class="wrap">
+    <div class="wrap wrap-wide">
       <div class="show-grid">
         <div class="show-txt">
           <p class="kicker">San Pedro, Buenos Aires · Envíos a todo el país</p>
@@ -1931,6 +1939,7 @@
     document.querySelectorAll(".tema-fx, .deco-capa").forEach((e) => e.remove());
     document.querySelectorAll(".con-deco").forEach((e) => e.classList.remove("con-deco"));
     $("tema-bar").hidden = true;
+    root.style.removeProperty("--barra");
   }
   function aplicarTema(aj, delServidor) {
     const hoy = new Date(), anio = hoy.getMonth() === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear();
@@ -1955,6 +1964,9 @@
     const bar = $("tema-bar");
     bar.textContent = texto;
     bar.hidden = false;
+    // El inicio ocupa la pantalla descontando esta barra
+    const medirBarra = () => root.style.setProperty("--barra", bar.offsetHeight + "px");
+    medirBarra(); addEventListener("resize", medirBarra);
     decorar(t);
     if (T.fx && !matchMedia("(prefers-reduced-motion: reduce)").matches) particulas(T.fx, T.col);
   }
