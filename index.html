@@ -924,7 +924,7 @@
       </ul>
       <div class="hero-ctas">
         <a class="btn btn-gold js-wa" data-msg="Hola, vi la web y quería hacer una consulta" href="#"><svg class="ico js-canal-ico"><use href="#i-wa"/></svg><span class="js-canal">WhatsApp</span></a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/elpotrerosp_/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
+        <a class="btn btn-ghost js-ig-extra" href="https://www.instagram.com/elpotrerosp_/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>Instagram</a>
       </div>
     </div>
   </section>
@@ -937,7 +937,7 @@
         <span class="logo"><img src="img/logo.webp" alt="" width="40" height="40" loading="lazy"><b class="lt">EL <span>POTRERO</span></b></span>
         <p>Ropa de fútbol y botines. Canilleras y cintas personalizadas. San Martín 680, San Pedro, Buenos Aires.</p>
         <div class="ft-social">
-          <a href="https://www.instagram.com/elpotrerosp_/" target="_blank" rel="noopener" aria-label="Instagram de El Potrero"><svg class="ico"><use href="#i-ig"/></svg></a>
+          <a class="js-ig-extra" href="https://www.instagram.com/elpotrerosp_/" target="_blank" rel="noopener" aria-label="Instagram de El Potrero"><svg class="ico"><use href="#i-ig"/></svg></a>
           <a class="js-wa" data-msg="Hola, vi la web y quería hacer una consulta" href="#" aria-label="Escribile a El Potrero"><svg class="ico js-canal-ico"><use href="#i-wa"/></svg></a>
         </div>
       </div>
@@ -2228,6 +2228,8 @@
   });
   document.querySelectorAll(".js-canal").forEach((el) => { el.textContent = CANAL; });
   if (!WA) document.querySelectorAll(".js-canal-ico use").forEach((u) => u.setAttribute("href", "#i-ig"));
+  // Sin WhatsApp el botón de mensaje ya es Instagram: se quita el link repetido al perfil
+  if (!WA) document.querySelectorAll(".js-ig-extra").forEach((a) => a.remove());
 </script>
 </body>
 </html>
