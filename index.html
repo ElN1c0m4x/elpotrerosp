@@ -27,8 +27,8 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   /* Fondo de pasto: textura sacada de una foto de canilleras (img/pasto.webp, se repite sin cortes)
-     + franjas de corte + velo oscuro para que se lea el contenido */
-  body{background-color:#1d4522;background-image:linear-gradient(rgba(4,12,7,.5),rgba(4,12,7,.5)),repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 160px,rgba(0,0,0,.08) 160px 320px),url("img/pasto.webp");background-size:auto,auto,420px 420px;color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+     + velo oscuro para que se lea el contenido */
+  body{background-color:#1d4522;background-image:linear-gradient(rgba(4,12,7,.5),rgba(4,12,7,.5)),url("img/pasto.webp");background-size:auto,420px 420px;color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
   a{color:inherit}
   img{max-width:100%;display:block}
   .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
@@ -75,8 +75,7 @@
   /* Inicio: cancha de noche + mazo de fotos que se reacomoda + pestañas por rubro */
   .show{--c1:#2350d6;position:relative;overflow:hidden;padding:26px 0 18px;border:0;touch-action:pan-y;isolation:isolate;background:transparent;}
   .show-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(40% 50% at 10% 100%,rgba(255,107,53,.16),transparent 70%),
-      repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 90px,rgba(0,0,0,.08) 90px 180px)}
+    background:radial-gradient(40% 50% at 10% 100%,rgba(255,107,53,.16),transparent 70%)}
   .show-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 60% at 72% 46%,var(--glow,#2350d6),transparent 70%);opacity:.46;transition:opacity .35s ease;will-change:opacity}
   .show-glow.off{opacity:0}
   .cancha{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
