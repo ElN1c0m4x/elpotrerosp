@@ -5,7 +5,7 @@ Relevado el 17/12/2026 (bio, 8 destacadas y últimas 48 publicaciones).
 
 ## Dónde lo encontré
 - Instagram: https://www.instagram.com/elpotrerosp_/ (446 publicaciones, 7252 seguidores)
-- Google Maps: falta. El local no tiene ficha y Google no ubica "San Martín 680" (lo confunde con Martín Fierro 680). El mapa de la web muestra la calle San Martín; pin exacto a confirmar
+- Google Maps: el local no tiene ficha y Google no ubica "San Martín 680" (lo confunde con Martín Fierro 680). El mapa de la web usa las coordenadas de OpenStreetMap para San Martín 680 (-33.68076, -59.66027, entre Uruguay y Sarmiento)
 - WhatsApp: falta (no está en la bio ni en las destacadas). Mientras tanto la web manda las consultas y pedidos al chat de Instagram (`WA` vacío en index.html)
 - Facebook, Mercado Libre, TikTok: falta
 
@@ -40,7 +40,7 @@ Fotos:
 ## Pendiente con el dueño
 1. Número de WhatsApp (poner en `WA` de index.html)
 2. Precios y stock actual por talle
-3. Días de atención y pin del local (ideal: crear ficha de Google Maps)
+3. Días de atención (y conviene crear la ficha de Google Maps del local)
 4. Alias/CBU, cuotas, costo de envío
 5. Precio y demora de canilleras, cintas y estampado
 6. Fotos actuales de productos y logo en alta (el de Instagram es de 150 px)
